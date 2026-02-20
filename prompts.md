@@ -85,6 +85,7 @@ How does this HTML file look?
 
 ## Response
 
+```
 Really good for a first attempt! The structure and logic are solid. A few things to fix and improve:
 
 ---
@@ -92,7 +93,7 @@ Really good for a first attempt! The structure and logic are solid. A few things
 ## Bugs to fix
 
 **1. The message you're sending to the API includes "You: " prefix**
-```javascript
+
 // You're sending this:
 message: newMessage.textContent  // "You: suggest a drill"
 
@@ -103,24 +104,24 @@ const rawMessage = userInput.value
 **2. Stray `>` at the bottom of your body** — just before `</body>` there's a rogue `>` character, delete it
 
 **3. Missing Enter key listener** — add this after your `sendMessage` function:
-```javascript
+
 document.getElementById('user-input').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') sendMessage();
 });
-```
+
 
 ---
 
 ## Nice to add
 
 **Auto-scroll to bottom after each message:**
-```javascript
+
 messageArea.scrollTop = messageArea.scrollHeight;
-```
+
 Add this at the end of both your user message append and your AI message append.
 
 **Disable input while waiting for response** — prevents double sends:
-```javascript
+
 // Before fetch:
 userInput.disabled = true;
 document.getElementById('send-btn').disabled = true;
@@ -129,33 +130,33 @@ document.getElementById('send-btn').disabled = true;
 userInput.disabled = false;
 document.getElementById('send-btn').disabled = false;
 userInput.focus();
-```
+
 
 ---
 
 Fix those bugs, then run `npx wrangler deploy` and test it live. The core logic is correct — good work.
+```
 
-
-# Prompt
+## Prompt
 My site is now working, how can I make it display mark down correctly
 
 
+## Response
 
+```
 The AI is returning markdown (`**bold**`, `*bullets*`) but your frontend is rendering it as plain text. You need to:
 
 **Quick fix — use a markdown renderer.** Add the `marked` library to your HTML:
 
-```html
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
-```
+
 
 Then change this line in your JS:
-```javascript
 // Instead of:
 aiMessage.textContent = `CoachMind: ${data.reply}`;
 
 // Use:
 aiMessage.innerHTML = marked.parse(data.reply);
-```
 
----
+```
