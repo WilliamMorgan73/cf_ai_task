@@ -10,7 +10,7 @@
 	"migrations": [
 		{
 			"new_sqlite_classes": [
-				"MyDurableObject"
+				"CoachSession"
 			],
 			"tag": "v1"
 		}
@@ -22,13 +22,16 @@
 	"durable_objects": {
 		"bindings": [
 			{
-				"class_name": "MyDurableObject",
-				"name": "MY_DURABLE_OBJECT"
+				"class_name": "CoachSession",
+				"name": "COACH_SESSION"
 			}
 		]
 	},
 	"observability": {
 		"enabled": true
+	},
+	"ai":{
+		"binding": "AI"
 	},
 	"compatibility_flags": [
 		"nodejs_compat"
