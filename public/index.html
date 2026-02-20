@@ -24,7 +24,7 @@
 
 	<body>
 		<!-- Scrollable conversation history -->
-		<div id="message-area" style="height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px"></div>
+		<div id="message-area" style="height: 700px; overflow-y: auto; border: 1px solid #ccc; padding: 10px"></div>
 		<!-- Input area -->
 		<div style="margin-top: 10px">
 			<input type="text" id="user-input" placeholder="Type your message here..." style="width: 80%; padding: 10px" />
@@ -65,7 +65,7 @@
 					.then((response) => response.json())
 					.then((data) => {
 						const aiMessage = document.createElement('div');
-						aiMessage.textContent = `CoachMind: ${data.reply}`;
+						aiMessage.innerHTML = marked.parse(data.reply);
 						aiMessage.className = 'ai-message';
 						messageArea.appendChild(aiMessage);
 					})
