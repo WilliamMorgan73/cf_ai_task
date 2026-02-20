@@ -1,20 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Hello, World!</title>
+		<title>CoachMind AI</title>
 	</head>
+
+	<style>
+		.user-message {
+			background-color: #e0f7fa;
+			padding: 8px;
+			margin-bottom: 5px;
+			border-radius: 5px;
+		}
+
+		.ai-message {
+			background-color: #f1f8e9;
+			padding: 8px;
+			margin-bottom: 5px;
+			border-radius: 5px;
+		}
+	</style>
+
 	<body>
-		<h1 id="heading"></h1>
-		<p>This page comes from a static asset stored at `public/index.html` as configured in `wrangler.jsonc`.</p>
+		<!-- Scrollable conversation history -->
+		<div id="message-area" style="height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px"></div>
+		<!-- Input area -->
+		<div style="margin-top: 10px">
+			<input type="text" id="user-input" placeholder="Type your message here..." style="width: 80%; padding: 10px" />
+			<button id="send-btn" style="padding: 10px">Send</button>
+		</div>
+
 		<script>
-			fetch('/message')
-				.then((resp) => resp.text())
-				.then((text) => {
-					const h1 = document.getElementById('heading');
-					h1.textContent = text;
-				});
+			var teamId = 'team1';
+
+			function sendMessage() {
+				// Read input message
+				const userInput = document.getElementById('user-input');
+				const messageArea = document.getElementById('message-area');
+				const newMessage = document.createElement('div');
+
+				const rawMessage = userInput.value;
+				if(!rawMessage.trim()) {
+					return; // Don't send empty messages
+				}
+
+				newMessage.textContent = `You: ${rawMessage}`;
+				newMessage.className = 'user-message';
+				messageArea.appendChild(newMessage);
+				userInput.value = ''; // Clear input field
+
+				// Post message to api/chat with {message, teamId}
+				fetch('/api/chat', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify({
+						message: rawMessage,
+						teamId: teamId,
+					}),
+				})
+					// Append response to message area
+					.then((response) => response.json())
+					.then((data) => {
+						const aiMessage = document.createElement('div');
+						aiMessage.textContent = `CoachMind: ${data.reply}`;
+						aiMessage.className = 'ai-message';
+						messageArea.appendChild(aiMessage);
+					})
+					.catch((error) => {
+						console.error('Error:', error);
+					});
+			}
+
+			document.getElementById('send-btn').addEventListener('click', sendMessage);
+			document.getElementById('user-input').addEventListener('keydown', function (event) {
+				if (event.key === 'Enter') {
+					sendMessage();
+				}
+			});
 		</script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
 	</body>
 </html>
